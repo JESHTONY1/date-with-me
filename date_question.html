@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Special Question ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;display:flex;justify-content:center;align-items:center;
+  font-family:Arial,sans-serif;background:linear-gradient(135deg,#ffd6e7,#fff0f6);
+  overflow:hidden
+}
+.card{
+  width:min(92%,440px);padding:32px 24px;text-align:center;background:#fff;
+  border-radius:25px;box-shadow:0 12px 35px rgba(0,0,0,.15)
+}
+.heart{font-size:55px;animation:beat 1s infinite}
+@keyframes beat{50%{transform:scale(1.15)}}
+h1{color:#e91e63;font-size:28px;margin:12px 0 25px;line-height:1.25}
+button{
+  border:0;border-radius:30px;padding:14px 28px;font-size:18px;font-weight:bold;cursor:pointer
+}
+#yes{background:#e91e63;color:white}
+#no{position:absolute;background:#ddd;color:#555;transition:left .15s,top .15s}
+.buttons{position:relative;height:90px;margin-top:20px}
+.screen{display:none}
+.screen.active{display:block}
+label{display:block;text-align:left;font-weight:bold;color:#555;margin:12px 0 6px}
+input{
+  width:100%;padding:13px;border:2px solid #f3b6cb;border-radius:12px;
+  font-size:16px;outline:none
+}
+input:focus{border-color:#e91e63}
+.confirm{
+  margin-top:20px;background:#e91e63;color:#fff;width:100%
+}
+.small{color:#777;font-size:14px;margin-top:10px}
+.final{font-size:25px;color:#e91e63;font-weight:bold;line-height:1.4}
+.details{color:#666;font-size:16px;margin:18px 0}
+</style>
+</head>
+<body>
+<div class="card">
+
+  <div id="screen1" class="screen active">
+    <div class="heart">❤️</div>
+    <h1>Will you go on a date with me?</h1>
+    <div class="buttons" id="area">
+      <button id="yes" onclick="showDateForm()">YES ❤️</button>
+      <button id="no">NO 😜</button>
+    </div>
+  </div>
+
+  <div id="screen2" class="screen">
+    <div class="heart">❤️</div>
+    <h1>WHEN IS YOUR VACANT TIME FOR OUR DATE?<br>AND WHERE? ♥️😊</h1>
+
+    <label for="date">Date</label>
+    <input id="date" type="date">
+
+    <label for="time">Time</label>
+    <input id="time" type="time">
+
+    <label for="place">Where?</label>
+    <input id="place" type="text" placeholder="Example: Cafe, mall, park...">
+
+    <button class="confirm" onclick="setDate()">SET OUR DATE ❤️</button>
+    <div class="small">Choose your date, time, and place 😊</div>
+  </div>
+
+  <div id="screen3" class="screen">
+    <div class="heart">🥰</div>
+    <div class="final">THANKS FOR ACCEPTING ME 😊♥️</div>
+    <div class="details" id="details"></div>
+    <div class="final">I'M LOOKING FORWARD TO OUR DATE! ❤️</div>
+  </div>
+
+</div>
+
+<script>
+const no=document.getElementById("no");
+const area=document.getElementById("area");
+
+function moveNo(){
+  const maxX=area.clientWidth-no.offsetWidth;
+  const maxY=area.clientHeight-no.offsetHeight;
+  no.style.left=Math.max(0,Math.random()*maxX)+"px";
+  no.style.top=Math.max(0,Math.random()*maxY)+"px";
+}
+no.addEventListener("mouseenter",moveNo);
+no.addEventListener("touchstart",function(e){e.preventDefault();moveNo()});
+no.addEventListener("click",function(e){e.preventDefault();moveNo()});
+
+function showDateForm(){
+  document.getElementById("screen1").classList.remove("active");
+  document.getElementById("screen2").classList.add("active");
+}
+
+function setDate(){
+  const date=document.getElementById("date").value;
+  const time=document.getElementById("time").value;
+  const place=document.getElementById("place").value.trim();
+
+  if(!date || !time || !place){
+    alert("Please choose the date, time, and place first ❤️");
+    return;
+  }
+
+  const d=new Date(date+"T00:00:00");
+  const formattedDate=d.toLocaleDateString("en-US",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
+  const formattedTime=new Date("1970-01-01T"+time).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"});
+
+  document.getElementById("details").innerHTML=
+    "📅 "+formattedDate+"<br>⏰ "+formattedTime+"<br>📍 "+escapeHtml(place);
+
+  document.getElementById("screen2").classList.remove("active");
+  document.getElementById("screen3").classList.add("active");
+}
+
+function escapeHtml(text){
+  const div=document.createElement("div");
+  div.textContent=text;
+  return div.innerHTML;
+}
+</script>
+</body>
+</html>
